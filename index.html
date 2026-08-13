@@ -36,6 +36,8 @@
     .exp-link { position: relative; padding-right: 8px; padding-bottom: 3px; }
     .exp-link::after { content: ''; position: absolute; left: 0; right: 8px; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.2, 0.65, 0.2, 1); }
     .exp-link:hover::after, .exp-link:focus-visible::after { transform: scaleX(1); }
+    [data-exp-control]:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+    #navToggle, .exp-toggle { display: none; }
     @media (max-width: 900px) {
       header { padding: 16px 20px !important; }
       header > a { font-size: 12px !important; white-space: nowrap; }
@@ -43,14 +45,58 @@
       section { padding-left: 20px !important; padding-right: 20px !important; }
       .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
       [data-exp-row] > div { grid-template-columns: 1fr !important; gap: 4px !important; }
-      [data-exp-row] [data-exp-desc] { grid-template-columns: 1fr !important; }
+      [data-exp-row] [data-exp-desc] { grid-template-columns: 1fr !important; gap: 0 !important; }
+      [data-exp-row] [data-exp-desc] > span:first-child { display: none; }
       [data-exp-row] [data-exp-desc] p { grid-column: 1 !important; width: auto !important; }
       [data-exp-row] [data-exp-link] { grid-column: 1 !important; justify-self: start !important; }
       [data-exp-row] span[style*="text-align: right"] { text-align: left !important; }
+      [data-exp-row] { position: relative; }
+      .exp-toggle { position: absolute; top: 22px; right: 12px; z-index: 2; display: flex; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: currentColor; align-items: center; justify-content: center; font: 500 28px/1 'Space Grotesk', sans-serif; cursor: inherit; }
+      .exp-toggle::before { content: '+'; transition: transform 0.25s ease; }
+      .exp-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+      .exp-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
       #projects .grid { grid-template-columns: 1fr !important; }
       #contact .contact-col { min-width: 0 !important; flex-basis: 100% !important; }
       #linksRow { flex-wrap: wrap; }
       #sigStamp { left: 4vw !important; width: 92vw !important; }
+    }
+    @media (max-width: 600px) {
+      header[data-nav-open="true"] { mix-blend-mode: normal !important; }
+      header > a { position: relative; z-index: 3; }
+      #navToggle { position: relative; z-index: 3; display: flex; width: 44px; height: 44px; margin: -15px -12px -15px 0; padding: 12px; border: 0; background: transparent; color: #F5F0EB; align-items: center; justify-content: center; flex-direction: column; gap: 5px; cursor: pointer; }
+      #navToggle span { display: block; width: 20px; height: 2px; background: currentColor; transition: transform 0.25s ease, opacity 0.2s ease; }
+      header[data-nav-open="true"] #navToggle span:first-child { transform: translateY(3.5px) rotate(45deg); }
+      header[data-nav-open="true"] #navToggle span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+      header nav { position: fixed; inset: 0; z-index: 2; box-sizing: border-box; flex-direction: column; align-items: stretch !important; justify-content: center; gap: 0 !important; padding: 84px 20px 28px; background: #141412; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
+      header[data-nav-open="true"] nav { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); transition-delay: 0s; }
+      header nav a { display: flex; align-items: center; min-height: 58px; border-top: 1px solid rgba(245, 240, 235, 0.35); color: #F5F0EB !important; opacity: 1 !important; font-family: 'Archivo', sans-serif; font-size: clamp(24px, 9vw, 38px); font-weight: 900; letter-spacing: -0.02em; }
+      header nav a:last-child { border-bottom: 1px solid rgba(245, 240, 235, 0.35); }
+      html.nav-open, body.nav-open { overflow: hidden; }
+      #loader img { width: min(340px, calc(100vw - 40px)) !important; }
+      .about-grid > div:last-child > div { align-items: flex-start; gap: 12px; }
+      .about-grid > div:last-child > div > span:first-child { min-width: 0; }
+      .about-grid > div:last-child > div > span:last-child { flex: 0 0 auto; max-width: 36%; text-align: right; }
+      #linksRow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px !important; }
+      #linksRow a { min-width: 0; gap: 8px !important; padding: 16px 12px !important; font-size: clamp(15px, 4.3vw, 18px) !important; }
+      #contact .contact-col > img { left: 50% !important; }
+      .site-footer { padding: 44px 0 28px !important; }
+      .site-footer > div:first-child { display: none !important; }
+      .site-footer-meta { width: 100%; justify-content: space-between; gap: 16px !important; font-size: 10px !important; letter-spacing: 0.2em !important; }
+    }
+    @media (max-width: 360px) {
+      #experience > div:first-child { gap: 12px !important; }
+      [data-exp-hint] { font-size: 10px !important; letter-spacing: 0.12em !important; }
+      [data-exp-row] { padding-left: 16px !important; padding-right: 16px !important; }
+      [data-exp-row] > div:first-child > span:nth-child(2) { font-size: 24px !important; overflow-wrap: anywhere; }
+      .exp-toggle { top: 18px; right: 4px; }
+    }
+    @media (max-width: 900px) and (max-height: 500px) {
+      #hero { overflow: hidden; padding-top: 64px !important; }
+      #heroType { margin-top: 0 !important; }
+      #heroType > div { font-size: min(18vw, 27vh) !important; line-height: 0.8 !important; }
+      #sigStamp { top: 18vh !important; left: 8vw !important; width: 84vw !important; }
+      .hero-bottom { padding-bottom: 14px !important; }
+      .hero-tagline { font-size: 18px !important; line-height: 1.2 !important; }
     }
   </style>
 </head>
@@ -65,7 +111,8 @@
   <!-- fixed header -->
   <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; mix-blend-mode: difference; color: #F5F0EB;">
     <a href="#hero" data-hover="true" style="font-size: 15px; font-weight: 900; letter-spacing: 0.26em; color: #F5F0EB; text-decoration: none;">JAE KIM</a>
-    <nav style="display: flex; align-items: center; gap: 36px; font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.24em;">
+    <button id="navToggle" type="button" aria-label="Open navigation" aria-controls="siteNav" aria-expanded="false"><span></span><span></span></button>
+    <nav id="siteNav" aria-label="Primary navigation" style="display: flex; align-items: center; gap: 36px; font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.24em;">
       <a href="#about" data-hover="true" style="color: #F5F0EB; text-decoration: none; opacity: 0.75;">ABOUT</a>
       <a href="#experience" data-hover="true" style="color: #F5F0EB; text-decoration: none; opacity: 0.75;">EXPERIENCE</a>
       <a href="#projects" data-hover="true" style="color: #F5F0EB; text-decoration: none; opacity: 0.75;">PROJECTS</a>
@@ -93,8 +140,8 @@
       </div>
 
       <!-- hero bottom row -->
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-bottom: 44px;">
-        <div data-reveal style="max-width: 800px; font-weight: 600; font-size: 21px; line-height: 1.45; width: 100%">
+      <div class="hero-bottom" style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-bottom: 44px;">
+        <div class="hero-tagline" data-reveal style="max-width: 800px; font-weight: 600; font-size: 21px; line-height: 1.45; width: 100%">
           AIML &amp; Data Science.<br></div>
         <div style="display: flex; align-items: center; gap: 40px;">
           <div data-reveal style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.3em; opacity: 0.55;"><br></div>
@@ -135,7 +182,7 @@
       <div data-reveal style="display: flex; align-items: baseline; gap: 20px; border-top: 2px solid var(--ink); padding-top: 20px; margin-bottom: 24px;">
         <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.28em;">02</span>
         <span style="font-size: 14px; font-weight: 900; letter-spacing: 0.24em;">EXPERIENCE</span>
-        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.2em; opacity: 0.5; margin-left: auto;">HOVER TO EXPAND</span>
+        <span data-exp-hint style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.2em; opacity: 0.5; margin-left: auto;">HOVER TO EXPAND</span>
       </div>
 
       <div data-exp-row data-reveal style="border-top: 2px solid var(--ink); padding: 34px 20px; transition: background 0.35s ease, color 0.35s ease, padding 0.35s ease;">
@@ -291,9 +338,9 @@
       </div>
 
       <!-- footer -->
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding: 60px 0 40px;">
+      <div class="site-footer" style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding: 60px 0 40px;">
         <div data-reveal style="font-family: 'Autography', cursive; font-size: 58px; line-height: 1;"><br></div>
-        <div data-reveal style="display: flex; gap: 48px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.28em; opacity: 0.55; padding-bottom: 10px;">
+        <div class="site-footer-meta" data-reveal style="display: flex; gap: 48px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.28em; opacity: 0.55; padding-bottom: 10px;">
           <span>© JAE KIM</span>
           <span>AIML &amp; DATA</span>
           <a href="#hero" data-hover="true" style="color: var(--ink); text-decoration: none;">BACK TO TOP ↑</a>
