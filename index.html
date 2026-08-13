@@ -32,6 +32,7 @@
     }
     [data-hero-l] { transition: transform 0.3s cubic-bezier(0.2, 0.65, 0.2, 1); }
     [data-hero-l]:hover { transform: skewX(-8deg); }
+    [data-arrow], .text-arrow { font-variant-emoji: text; }
     .invert:hover { background: var(--ink) !important; color: var(--bg) !important; }
     .exp-link { position: relative; padding-right: 8px; padding-bottom: 3px; }
     .exp-link::after { content: ''; position: absolute; left: 0; right: 8px; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.2, 0.65, 0.2, 1); }
@@ -145,7 +146,7 @@
           AIML &amp; Data Science.<br></div>
         <div style="display: flex; align-items: center; gap: 40px;">
           <div data-reveal style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.3em; opacity: 0.55;"><br></div>
-          <div data-reveal style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.3em; animation: blinkCue 2.4s ease infinite;">SCROLL ↓</div>
+          <div data-reveal style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.3em; animation: blinkCue 2.4s ease infinite;">SCROLL <span class="text-arrow">&#x2193;&#xFE0E;</span></div>
         </div>
       </div>
     </section>
@@ -194,7 +195,7 @@
         <div data-exp-desc style="max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.45s cubic-bezier(0.2, 0.65, 0.2, 1), opacity 0.4s ease; display: grid; grid-template-columns: 200px 1fr auto; gap: 24px;">
           <span></span>
           <p style="grid-column: 2; margin: 20px 0 0; font-weight: 500; font-size: 17px; line-height: 1.6;">Research at Seoul National University's Biointelligence lab.<br>Physical AI projects with the ALOHA robot, implementing ACT.</p>
-          <a href="https://huggingface.co/mobile-aloha-act" target="_blank" rel="noopener noreferrer" data-hover="true" data-exp-link class="exp-link" style="grid-column: 3; align-self: start; justify-self: end; display: inline-flex; align-items: center; gap: 0.3em; margin-top: 20px; color: inherit; text-decoration: none; font-weight: 500; font-size: 17px; line-height: 1.2; white-space: nowrap;">huggingface <span data-arrow style="display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">↗</span></a>
+          <a href="https://huggingface.co/mobile-aloha-act" target="_blank" rel="noopener noreferrer" data-hover="true" data-exp-link class="exp-link" style="grid-column: 3; align-self: start; justify-self: end; display: inline-flex; align-items: center; gap: 0.3em; margin-top: 20px; color: inherit; text-decoration: none; font-weight: 500; font-size: 17px; line-height: 1.2; white-space: nowrap;">huggingface <span data-arrow style="display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span></a>
         </div>
       </div>
 
@@ -271,7 +272,7 @@
         <a href="https://poliscope.kr" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
           <div style="display: flex; justify-content: space-between; align-items: baseline;">
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.28em; color: inherit;">P.01</span>
-            <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">↗</span>
+            <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span>
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">PoliScope</span>
@@ -282,7 +283,7 @@
         <a href="https://github.com/hazyy00/RAG-pipeline" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal data-delay="60" class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
           <div style="display: flex; justify-content: space-between; align-items: baseline;">
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.28em; color: inherit;">P.02</span>
-            <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">↗</span>
+            <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span>
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">RAG PIPELINE</span>
@@ -293,7 +294,7 @@
         <a href="/okx.html" data-hover="true" data-reveal data-delay="120" class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
           <div style="display: flex; justify-content: space-between; align-items: baseline;">
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.28em; color: inherit;">P.03</span>
-            <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">↗</span>
+            <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span>
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">OKX Algorithmic Trading</span>
@@ -304,7 +305,7 @@
         <a href="/contexthub.html" data-hover="true" data-reveal data-delay="180" class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
           <div style="display: flex; justify-content: space-between; align-items: baseline;">
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.28em; color: inherit;">P.04</span>
-            <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">↗</span>
+            <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span>
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">PLEOS Context Hub</span>
@@ -328,10 +329,10 @@
           <div id="talkHeading" data-reveal style="position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; color: transparent; -webkit-text-stroke: 1.5px var(--ink); font-weight: 900; font-size: clamp(40px, 15vh, 150px); line-height: 0.88; letter-spacing: -0.03em; transition: color 0.4s ease; text-transform: uppercase; width: fit-content;"><span>Let's</span><span>Talk</span></div>
 
           <div id="linksRow" style="display: flex; gap: 2px; margin-top: 44px; width: 100%;">
-            <a href="/JaeKim_CV.pdf" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal class="invert" style="display: flex; justify-content: space-between; align-items: center; gap: 22px; flex: 1 1 0; box-sizing: border-box; border-top: 2px solid var(--ink); padding: 18px 16px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: 0.04em; transition: background 0.3s ease, color 0.3s ease;"><span style="color: inherit;">CV</span><span style="color: inherit;">↗</span></a>
-            <a href="https://github.com/hazyy00" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal class="invert" style="display: flex; justify-content: space-between; align-items: center; gap: 22px; flex: 1 1 0; box-sizing: border-box; border-top: 2px solid var(--ink); padding: 18px 16px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: 0.04em; transition: background 0.3s ease, color 0.3s ease;"><span style="color: inherit;">GITHUB</span><span style="color: inherit;">↗</span></a>
-            <a href="https://www.linkedin.com/in/jae-kim-763a9b157/" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal data-delay="60" class="invert" style="display: flex; justify-content: space-between; align-items: center; gap: 22px; flex: 1 1 0; box-sizing: border-box; border-top: 2px solid var(--ink); padding: 18px 16px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: 0.04em; transition: background 0.3s ease, color 0.3s ease;"><span style="color: inherit;">LINKEDIN</span><span style="color: inherit;">↗</span></a>
-            <a href="mailto:minjaekim1109@gmail.com" data-hover="true" data-reveal data-delay="120" class="invert" style="display: flex; justify-content: space-between; align-items: center; gap: 22px; flex: 1 1 0; box-sizing: border-box; border-top: 2px solid var(--ink); padding: 18px 16px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: 0.04em; transition: background 0.3s ease, color 0.3s ease;"><span style="color: inherit;">EMAIL</span><span style="color: inherit;">↗</span></a>
+            <a href="/JaeKim_CV.pdf" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal class="invert" style="display: flex; justify-content: space-between; align-items: center; gap: 22px; flex: 1 1 0; box-sizing: border-box; border-top: 2px solid var(--ink); padding: 18px 16px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: 0.04em; transition: background 0.3s ease, color 0.3s ease;"><span style="color: inherit;">CV</span><span class="text-arrow" style="color: inherit;">&#x2197;&#xFE0E;</span></a>
+            <a href="https://github.com/hazyy00" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal class="invert" style="display: flex; justify-content: space-between; align-items: center; gap: 22px; flex: 1 1 0; box-sizing: border-box; border-top: 2px solid var(--ink); padding: 18px 16px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: 0.04em; transition: background 0.3s ease, color 0.3s ease;"><span style="color: inherit;">GITHUB</span><span class="text-arrow" style="color: inherit;">&#x2197;&#xFE0E;</span></a>
+            <a href="https://www.linkedin.com/in/jae-kim-763a9b157/" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal data-delay="60" class="invert" style="display: flex; justify-content: space-between; align-items: center; gap: 22px; flex: 1 1 0; box-sizing: border-box; border-top: 2px solid var(--ink); padding: 18px 16px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: 0.04em; transition: background 0.3s ease, color 0.3s ease;"><span style="color: inherit;">LINKEDIN</span><span class="text-arrow" style="color: inherit;">&#x2197;&#xFE0E;</span></a>
+            <a href="mailto:minjaekim1109@gmail.com" data-hover="true" data-reveal data-delay="120" class="invert" style="display: flex; justify-content: space-between; align-items: center; gap: 22px; flex: 1 1 0; box-sizing: border-box; border-top: 2px solid var(--ink); padding: 18px 16px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 18px; letter-spacing: 0.04em; transition: background 0.3s ease, color 0.3s ease;"><span style="color: inherit;">EMAIL</span><span class="text-arrow" style="color: inherit;">&#x2197;&#xFE0E;</span></a>
           </div>
         </div>
 
@@ -343,7 +344,7 @@
         <div class="site-footer-meta" data-reveal style="display: flex; gap: 48px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.28em; opacity: 0.55; padding-bottom: 10px;">
           <span>© JAE KIM</span>
           <span>AIML &amp; DATA</span>
-          <a href="#hero" data-hover="true" style="color: var(--ink); text-decoration: none;">BACK TO TOP ↑</a>
+          <a href="#hero" data-hover="true" style="color: var(--ink); text-decoration: none;">BACK TO TOP <span class="text-arrow">&#x2191;&#xFE0E;</span></a>
         </div>
       </div>
     </section>
