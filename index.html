@@ -33,6 +33,9 @@
     [data-hero-l] { transition: transform 0.3s cubic-bezier(0.2, 0.65, 0.2, 1); }
     [data-hero-l]:hover { transform: skewX(-8deg); }
     .invert:hover { background: var(--ink) !important; color: var(--bg) !important; }
+    .exp-link { position: relative; padding-right: 8px; padding-bottom: 3px; }
+    .exp-link::after { content: ''; position: absolute; left: 0; right: 8px; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.2, 0.65, 0.2, 1); }
+    .exp-link:hover::after, .exp-link:focus-visible::after { transform: scaleX(1); }
     @media (max-width: 900px) {
       header { padding: 16px 20px !important; }
       header > a { font-size: 12px !important; white-space: nowrap; }
@@ -42,6 +45,7 @@
       [data-exp-row] > div { grid-template-columns: 1fr !important; gap: 4px !important; }
       [data-exp-row] [data-exp-desc] { grid-template-columns: 1fr !important; }
       [data-exp-row] [data-exp-desc] p { grid-column: 1 !important; width: auto !important; }
+      [data-exp-row] [data-exp-link] { grid-column: 1 !important; justify-self: start !important; }
       [data-exp-row] span[style*="text-align: right"] { text-align: left !important; }
       #projects .grid { grid-template-columns: 1fr !important; }
       #contact .contact-col { min-width: 0 !important; flex-basis: 100% !important; }
@@ -142,7 +146,8 @@
         </div>
         <div data-exp-desc style="max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.45s cubic-bezier(0.2, 0.65, 0.2, 1), opacity 0.4s ease; display: grid; grid-template-columns: 200px 1fr auto; gap: 24px;">
           <span></span>
-          <p style="grid-column: 2 / 4; margin: 20px 0 0; font-weight: 500; font-size: 17px; line-height: 1.6;">Research at Seoul National University's Biointelligence lab.<br>Physical AI projects with the ALOHA robot as well as deep learning.</p>
+          <p style="grid-column: 2; margin: 20px 0 0; font-weight: 500; font-size: 17px; line-height: 1.6;">Research at Seoul National University's Biointelligence lab.<br>Physical AI projects with the ALOHA robot, implementing ACT.</p>
+          <a href="https://huggingface.co/mobile-aloha-act" target="_blank" rel="noopener noreferrer" data-hover="true" data-exp-link class="exp-link" style="grid-column: 3; align-self: start; justify-self: end; display: inline-flex; align-items: center; gap: 0.3em; margin-top: 20px; color: inherit; text-decoration: none; font-weight: 500; font-size: 17px; line-height: 1.2; white-space: nowrap;">huggingface <span data-arrow style="display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">↗</span></a>
         </div>
       </div>
 
@@ -245,7 +250,7 @@
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">OKX Algorithmic Trading</span>
-            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">Solo algorithmic trading research operation on perpetual futures markets with OKX API, built on a custom ETL trust layer with daily strategy validation. Top 100 OKX trading competition.</span>
+            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">Solo algorithmic trading research operation on perpetual futures markets with OKX API, built on a custom ETL trust layer with daily strategy validation. 6M+ USDT trading volume. Top 10 in an OKX trading competition.</span>
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.16em; opacity: 0.65; color: inherit;">PYTHON · TRADING SYSTEMS · ETL</span>
           </div>
         </a>

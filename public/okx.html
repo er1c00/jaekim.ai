@@ -38,7 +38,7 @@
 
     <h2><span class="n">01</span> Overview</h2>
     <p>A solo algorithmic trading research operation on perpetual futures markets, built against the OKX API. The codebase stays private; this page documents the system and the process behind it.</p>
-    <p>The operation placed in the top 100 of an OKX trading competition.</p>
+    <p>6M+ USDT trading volume. The operation placed in the top 10 of an OKX trading competition.</p>
 
     <h2><span class="n">02</span> The trust layer</h2>
     <p>Everything sits on a custom ETL pipeline treated as a trust layer: market data is ingested, validated, and reconciled before any strategy logic is allowed to consume it. If the data can't be trusted, nothing downstream can be.</p>
@@ -47,7 +47,7 @@
     <p>Strategies are re-validated every day against fresh data rather than trusted on historical backtests alone. Signals that stop holding up are cut quickly.</p>
 
     <h2><span class="n">04</span> Results &amp; lessons</h2>
-    <p>Top 100 finish in an OKX trading competition. More detail on performance, tooling, and lessons learned to come.</p>
+    <p>Top 10 finish in an OKX trading competition. More detail on performance, tooling, and lessons learned to come.</p>
 
     <div class="tags">PYTHON · TRADING SYSTEMS · ETL · OKX API</div>
   </main>
