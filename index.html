@@ -57,6 +57,9 @@
       .exp-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
       .exp-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
       #projects .grid { grid-template-columns: 1fr !important; }
+      #projects .grid > a { touch-action: manipulation; }
+      #projects .invert.touch-active { background: var(--ink) !important; color: var(--bg) !important; }
+      #projects .invert.touch-active [data-arrow] { transform: translate(6px, -6px) !important; }
       #contact .contact-col { min-width: 0 !important; flex-basis: 100% !important; }
       #linksRow { flex-wrap: wrap; }
       #sigStamp { left: 4vw !important; width: 92vw !important; }

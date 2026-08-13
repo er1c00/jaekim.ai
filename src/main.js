@@ -118,6 +118,42 @@ function init() {
     card.addEventListener('mouseleave', () => { ar.style.transform = 'translate(0, 0)'; });
   });
 
+  // ── two-tap project links on mobile ──
+  const projectCards = Array.from(document.querySelectorAll('#projects .grid > a'));
+  const mobileProjects = window.matchMedia('(max-width: 900px)');
+  const clearProjectSelection = (except = null) => {
+    projectCards.forEach((card) => {
+      if (card === except) return;
+      card.classList.remove('touch-active');
+      delete card.dataset.touchSelected;
+    });
+  };
+  projectCards.forEach((card) => {
+    let pointerType = '';
+    card.addEventListener('pointerdown', (event) => { pointerType = event.pointerType; });
+    card.addEventListener('pointercancel', () => { pointerType = ''; });
+    card.addEventListener('click', (event) => {
+      const isTouchActivation = pointerType === 'touch' || pointerType === 'pen'
+        || (!window.PointerEvent && touchOnly && event.detail > 0);
+      pointerType = '';
+      if (!mobileProjects.matches || !isTouchActivation) return;
+      if (card.dataset.touchSelected === 'true') {
+        clearProjectSelection();
+        return;
+      }
+      event.preventDefault();
+      clearProjectSelection(card);
+      card.dataset.touchSelected = 'true';
+      card.classList.add('touch-active');
+    });
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('#projects .grid > a')) clearProjectSelection();
+  });
+  mobileProjects.addEventListener('change', (event) => {
+    if (!event.matches) clearProjectSelection();
+  });
+
   // ── re-snap to nearest section after viewport resize ──
   let rzT;
   window.addEventListener('resize', () => {
