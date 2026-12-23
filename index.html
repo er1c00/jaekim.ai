@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jae Kim</title>
   <link rel="icon" type="image/png" href="/favicon.png">
-  <meta name="description" content="Jae Kim — AIML &amp; Data Science. Portfolio of research, projects and experience.">
+  <meta name="description" content="Jae Kim — AIML &amp; Private Markets. Portfolio of research, projects and experience.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;900&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
@@ -30,6 +30,7 @@
       color: transparent;
       animation: signalNoise 7s linear infinite;
     }
+    #heroAlias { --hero: min(21vw, 36vh); position: absolute; top: 100%; left: 0; display: block; white-space: nowrap; overflow: hidden; margin: 0 0 0 calc(var(--hero) * 0.03); padding: 0 0.3em 0 0.12em; font-family: 'Autography', cursive; font-weight: 400; font-size: max(31px, calc(var(--hero) * 0.24)); line-height: 1.5; letter-spacing: 0; -webkit-text-stroke: 0.012em currentColor; }
     [data-hero-l] { transition: transform 0.3s cubic-bezier(0.2, 0.65, 0.2, 1); }
     [data-hero-l]:hover { transform: skewX(-8deg); }
     [data-arrow], .text-arrow { font-variant-emoji: text; }
@@ -76,6 +77,7 @@
       header nav a { display: flex; align-items: center; min-height: 58px; border-top: 1px solid rgba(245, 240, 235, 0.35); color: #F5F0EB !important; opacity: 1 !important; font-family: 'Archivo', sans-serif; font-size: clamp(24px, 9vw, 38px); font-weight: 900; letter-spacing: -0.02em; }
       header nav a:last-child { border-bottom: 1px solid rgba(245, 240, 235, 0.35); }
       html.nav-open, body.nav-open { overflow: hidden; }
+      #sigStamp { left: 27vw !important; width: 71vw !important; }
       #loader img { width: min(340px, calc(100vw - 40px)) !important; }
       .about-grid > div:last-child > div { align-items: flex-start; gap: 12px; }
       .about-grid > div:last-child > div > span:first-child { min-width: 0; }
@@ -85,8 +87,9 @@
       #contact .contact-col > img { left: 50% !important; }
       .site-footer { padding: 44px 0 28px !important; }
       .site-footer > div:first-child { display: none !important; }
-      .site-footer-meta { width: 100%; justify-content: space-between; gap: 16px !important; font-size: 10px !important; letter-spacing: 0.2em !important; }
+      .site-footer-meta { width: 100%; justify-content: space-between; gap: 10px !important; font-size: 10px !important; letter-spacing: 0.04em !important; white-space: nowrap; }
     }
+    @media (max-width: 380px) { .hero-tagline { font-size: 18px !important; white-space: nowrap; } }
     @media (max-width: 360px) {
       #experience > div:first-child { gap: 12px !important; }
       [data-exp-hint] { font-size: 10px !important; letter-spacing: 0.12em !important; }
@@ -98,6 +101,7 @@
       #hero { overflow: hidden; padding-top: 64px !important; }
       #heroType { margin-top: 0 !important; }
       #heroType > div { font-size: min(18vw, 27vh) !important; line-height: 0.8 !important; }
+      #heroAlias { --hero: min(18vw, 27vh); font-size: 28px; }
       #sigStamp { top: 18vh !important; left: 8vw !important; width: 84vw !important; }
       .hero-bottom { padding-bottom: 14px !important; }
       .hero-tagline { font-size: 18px !important; line-height: 1.2 !important; }
@@ -136,6 +140,7 @@
         <div style="overflow: hidden; line-height: 0.82; font-weight: 900; font-size: min(21vw, 36vh); letter-spacing: -0.045em; display: flex; align-items: flex-start;">
           <span data-hero-l style="display: inline-block; animation: letterRise 0.9s cubic-bezier(0.2, 0.65, 0.2, 1) 0.26s both;">K</span><span data-hero-l style="display: inline-block; animation: letterRise 0.9s cubic-bezier(0.2, 0.65, 0.2, 1) 0.33s both;">I</span><span data-hero-l style="display: inline-block; animation: letterRise 0.9s cubic-bezier(0.2, 0.65, 0.2, 1) 0.40s both;">M</span>
         </div>
+        <span id="heroAlias"><span data-hero-l style="display: inline-block; animation: letterRise 0.9s cubic-bezier(0.2, 0.65, 0.2, 1) 0.47s both;"><span style="margin-right: -0.12em;">(</span>Eric)</span></span>
       </div>
 
       <!-- signature stamp -->
@@ -146,10 +151,10 @@
       <!-- hero bottom row -->
       <div class="hero-bottom" style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-bottom: 44px;">
         <div class="hero-tagline" data-reveal style="max-width: 800px; font-weight: 600; font-size: 21px; line-height: 1.45; width: 100%">
-          AIML &amp; Data Science.<br></div>
+          AIML &amp; Private Markets.<br></div>
         <div style="display: flex; align-items: center; gap: 40px;">
           <div data-reveal style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.3em; opacity: 0.55;"><br></div>
-          <div data-reveal style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.3em; animation: blinkCue 2.4s ease infinite;">SCROLL <span class="text-arrow">&#x2193;&#xFE0E;</span></div>
+          <div data-reveal style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.3em; white-space: nowrap; animation: blinkCue 2.4s ease infinite;">SCROLL <span class="text-arrow">&#x2193;&#xFE0E;</span></div>
         </div>
       </div>
     </section>
@@ -169,7 +174,7 @@
 
       <div class="about-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(64px, 7vw, 160px); margin-top: 0;">
         <div data-reveal style="font-weight: 500; font-size: clamp(20px, 1.3vw, 27px); line-height: 1.6; max-width: 46em;">
-          Born in Seoul, raised across the US, China, and the UK. <br><br>I study cognition to develop software &amp; systems with human thought. Independently designs and ships end-to-end data intensive projects. Track record of working across the US and Korea in both startup and corporate environments. Fluent in English, Korean, and conversational French and Chinese.&nbsp;</div>
+          Born in Seoul, raised across the US, China, and the UK. <br><br>I studied cognition to develop software &amp; systems with human thought in mind.<br><br>Now on the early team @Liberti, the Global Exchange for Private Company Shares, spearheading Business Development.<br><br>I’ve independently designed and shipped end-to-end, data-intensive projects. Track record of working across the US and Korea in both startup and corporate environments. Fluent in English and Korean, conversational in French.</div>
         <div data-reveal data-delay="120" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(14px, 0.95vw, 19px); line-height: 2.1; letter-spacing: 0.06em; align-self: center;">
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(var(--inkrgb), 0.25); padding: 8px 0;"><span>B.S. COGNITIVE SCIENCE, ML &amp; NEURAL COMPUTATION</span><span>UC SAN DIEGO, US<br></span></div>
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(var(--inkrgb), 0.25); padding: 8px 0;"><span>SEOUL FOREIGN HIGH SCHOOL</span><span>KR</span></div>
@@ -191,7 +196,20 @@
 
       <div data-exp-row data-reveal style="border-top: 2px solid var(--ink); padding: 34px 20px; transition: background 0.35s ease, color 0.35s ease, padding 0.35s ease;">
         <div style="display: grid; grid-template-columns: 200px 1fr auto; align-items: baseline; gap: 24px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; letter-spacing: 0.1em; opacity: 0.6;">2026/07 to current</span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; letter-spacing: 0.1em; opacity: 0.6;">2026/12 to current</span>
+          <span style="font-weight: 900; font-size: clamp(28px, 3vw, 44px); letter-spacing: -0.02em;">LIBERTI</span>
+          <span style="font-weight: 600; font-size: 17px; letter-spacing: 0.04em; text-align: right;">EARLY TEAM, BUSINESS DEVELOPMENT</span>
+        </div>
+        <div data-exp-desc style="max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.45s cubic-bezier(0.2, 0.65, 0.2, 1), opacity 0.4s ease; display: grid; grid-template-columns: 200px 1fr auto; gap: 24px;">
+          <span></span>
+          <p style="grid-column: 2; margin: 20px 0 0; font-weight: 500; font-size: 17px; line-height: 1.6;">Early Team at Liberti, building the Global Exchange for Private Company Shares.<br>Liberti Seoul Lab &lt; &gt; Liberti Exchange Singapore<br>RMO / CMS licensing, Business Development</p>
+          <a href="https://liberti.im" target="_blank" rel="noopener noreferrer" data-hover="true" data-exp-link class="exp-link" style="grid-column: 3; align-self: start; justify-self: end; display: inline-flex; align-items: center; gap: 0.3em; margin-top: 20px; color: inherit; text-decoration: none; font-weight: 500; font-size: 17px; line-height: 1.2; white-space: nowrap;">website <span data-arrow style="display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span></a>
+        </div>
+      </div>
+
+      <div data-exp-row data-reveal style="border-top: 2px solid var(--ink); padding: 34px 20px; transition: background 0.35s ease, color 0.35s ease, padding 0.35s ease;">
+        <div style="display: grid; grid-template-columns: 200px 1fr auto; align-items: baseline; gap: 24px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; letter-spacing: 0.1em; opacity: 0.6;">2026/07 to 2026/12</span>
           <span style="font-weight: 900; font-size: clamp(28px, 3vw, 44px); letter-spacing: -0.02em;">SNU BIOINTELLIGENCE LAB</span>
           <span style="font-weight: 600; font-size: 17px; letter-spacing: 0.04em; text-align: right;">RESEARCH</span>
         </div>
@@ -210,7 +228,8 @@
         </div>
         <div data-exp-desc style="max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.45s cubic-bezier(0.2, 0.65, 0.2, 1), opacity 0.4s ease; display: grid; grid-template-columns: 200px 1fr auto; gap: 24px;">
           <span></span>
-          <p style="grid-column: 2 / 4; margin: 20px 0 0; font-weight: 500; font-size: 17px; line-height: 1.6;">Built an on-premise LLM solution for Woori Bank, a financial documents summarization and Q&amp;A chatbot system using retrieval-augmented generation. Tackled hallucination reduction through systematic testing and iteration.</p>
+          <p style="grid-column: 2; margin: 20px 0 0; font-weight: 500; font-size: 17px; line-height: 1.6;">Built an on-premise LLM solution for Woori Bank, a financial documents summarization and Q&amp;A chatbot system using retrieval-augmented generation. Tackled hallucination reduction through systematic testing and iteration.</p>
+          <a href="https://github.com/hazyy00/RAG-pipeline" target="_blank" rel="noopener noreferrer" data-hover="true" data-exp-link class="exp-link" style="grid-column: 3; align-self: start; justify-self: end; display: inline-flex; align-items: center; gap: 0.3em; margin-top: 20px; color: inherit; text-decoration: none; font-weight: 500; font-size: 17px; line-height: 1.2; white-space: nowrap;">github <span data-arrow style="display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span></a>
         </div>
       </div>
 
@@ -268,30 +287,29 @@
       <div data-reveal style="display: flex; align-items: baseline; gap: 20px; border-top: 2px solid var(--ink); padding-top: 20px; margin-bottom: 40px;">
         <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.28em;">03</span>
         <span style="font-size: 14px; font-weight: 900; letter-spacing: 0.24em;">SELECTED PROJECTS</span>
-        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.2em; opacity: 0.5; margin-left: auto;">2023 — 2026</span>
       </div>
 
       <div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px;">
-        <a href="https://poliscope.kr" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
+        <a href="https://liberti.im" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
           <div style="display: flex; justify-content: space-between; align-items: baseline;">
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.28em; color: inherit;">P.01</span>
             <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span>
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
-            <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">PoliScope</span>
-            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">A civic tech platform that pulls Korea's National Assembly data daily to promote transparency; uses Claude to summarize critical bill text, and provide curation by persona with confidence thresholds and manual review. Build solo, live at poliscope.kr.</span>
-            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.16em; opacity: 0.65; color: inherit;">NEXT.JS · SUPABASE · CLAUDE API</span>
+            <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">Liberti</span>
+            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">Pre-launch site for Liberti, the Global Exchange for Private Company Shares. Designed and built by me.</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.16em; opacity: 0.65; color: inherit;">WEB DESIGN · BRAND · FRONT-END</span>
           </div>
         </a>
-        <a href="https://github.com/hazyy00/RAG-pipeline" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal data-delay="60" class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
+        <a href="https://poliscope.kr" target="_blank" rel="noopener noreferrer" data-hover="true" data-reveal data-delay="60" class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
           <div style="display: flex; justify-content: space-between; align-items: baseline;">
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.28em; color: inherit;">P.02</span>
             <span data-arrow style="font-size: 24px; color: inherit; display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);">&#x2197;&#xFE0E;</span>
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
-            <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">RAG PIPELINE</span>
-            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">A two-part RAG pipeline originally built for Woori Bank at GenON:<br>one tool extracts and structures text &amp; tables from PDFs, the other generates and scores Q&amp;A datasets against them for evaluation and fine-tuning. Later generalized and open-sourced from the originally deprecated internship codebase.</span>
-            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.16em; opacity: 0.65; color: inherit;">PYTHON · RAG · LLM EVALUATION</span>
+            <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">PoliScope</span>
+            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">Makes Korea’s National Assembly easy to search and follow: 300 members, 19,000+ bills, 1,500+ votes. Claude summarizes key bills and curates them by persona, with confidence thresholds and manual review. Built solo.</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.16em; opacity: 0.65; color: inherit;">NEXT.JS · SUPABASE · CLAUDE API</span>
           </div>
         </a>
         <a href="/okx.html" data-hover="true" data-reveal data-delay="120" class="invert" style="display: flex; flex-direction: column; gap: 48px; border: 2px solid var(--ink); padding: 32px; box-sizing: border-box; text-decoration: none; color: var(--ink); transition: background 0.35s ease, color 0.35s ease;">
@@ -301,7 +319,7 @@
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">OKX Algorithmic Trading</span>
-            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">Solo algorithmic trading research operation on perpetual futures markets with OKX API, built on a custom ETL trust layer with daily strategy validation. 6M+ USDT trading volume. Top 10 in an OKX trading competition.</span>
+            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">A solo trading research operation on perpetual futures. Strategies are re-validated daily on a custom data pipeline. 6M+ USDT traded, top 10 in an OKX trading competition.</span>
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.16em; opacity: 0.65; color: inherit;">PYTHON · TRADING SYSTEMS · ETL</span>
           </div>
         </a>
@@ -312,7 +330,7 @@
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <span style="font-weight: 900; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.02em; color: inherit; text-transform: uppercase;">PLEOS Context Hub</span>
-            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">Context Hub is a future mobility proactive AI layer concept for Hyundai's PLEOS connect platform. Integrating vehicle signals, mobility context, CarPay and more into a Proactive Prediction Engine. Designed for Hyundai Global Tech Talent 2026.</span>
+            <span style="font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 520px; color: inherit;">A concept for an AI layer in Hyundai’s PLEOS Connect platform. It combines vehicle signals, mobility context and CarPay to predict what a driver needs next. Designed for Hyundai Global Tech Talent 2026.</span>
             <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.16em; opacity: 0.65; color: inherit;">PRODUCT STRATEGY · AI UX · SYSTEMS DESIGN</span>
           </div>
         </a>
@@ -346,7 +364,7 @@
         <div data-reveal style="font-family: 'Autography', cursive; font-size: 58px; line-height: 1;"><br></div>
         <div class="site-footer-meta" data-reveal style="display: flex; gap: 48px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.28em; opacity: 0.55; padding-bottom: 10px;">
           <span>© JAE KIM</span>
-          <span>AIML &amp; DATA</span>
+          <span>AIML &amp; PRIVATE MARKETS</span>
           <a href="#hero" data-hover="true" style="color: var(--ink); text-decoration: none;">BACK TO TOP <span class="text-arrow">&#x2191;&#xFE0E;</span></a>
         </div>
       </div>
