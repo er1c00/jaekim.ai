@@ -294,14 +294,14 @@ function init() {
       document.querySelectorAll('[data-exp-row] [data-exp-desc] p').forEach((p) => { p.style.width = 'auto'; });
       return;
     }
-    // shared right cap: right edge of the rendered company title in the first row
-    let capRight = window.innerWidth / 2;
-    const firstCompany = document.querySelector('[data-exp-row] > div:first-child > span:nth-child(2)');
-    if (firstCompany) {
+    // shared right cap: right edge of the widest rendered company title
+    let capRight = 0;
+    document.querySelectorAll('[data-exp-row] > div:first-child > span:nth-child(2)').forEach((company) => {
       const r = document.createRange();
-      r.selectNodeContents(firstCompany);
-      capRight = Math.max(...Array.from(r.getClientRects()).map((x) => x.right));
-    }
+      r.selectNodeContents(company);
+      capRight = Math.max(capRight, ...Array.from(r.getClientRects()).map((x) => x.right));
+    });
+    if (!capRight) capRight = window.innerWidth / 2;
     document.querySelectorAll('[data-exp-row]').forEach((row) => {
       const cols = row.querySelectorAll(':scope > div:first-child > span');
       const title = cols[2];
